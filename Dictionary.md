@@ -1,7 +1,7 @@
 Unordered collections, garantee there are no duplicates in that collection, can take key value pairs. 
 Values are not accessed by an index, but by means of a key. Values can be of different types, but always unmutable.
 
-```python
+```scala
 fruit = {"orange": "a sweet citrus",
          "apple": "good for making cider",
          "lemon": "an acid citrus",
