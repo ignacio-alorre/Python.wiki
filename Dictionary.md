@@ -38,13 +38,21 @@ fruit["onion"]   # KeyError
 
 * One way to avoid this would be
 
-``` python
+```python
 if key in fruit:
          fruit[key]
 ```
          
 * A safer way to get the value of a dictionary, passing a key is with the get method
 
-``` python
+```python
 fruit.get("onion") # None
 ```
+
+* It is possible to add a custom return value in case get doesn't find the key in the dictionary
+
+```python
+key_dic = "onion"
+fruit.get(key_dic , "We don't have " + key_dic)
+```
+
