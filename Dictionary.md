@@ -56,3 +56,9 @@ key_dic = "onion"
 fruit.get(key_dic , "We don't have " + key_dic)
 ```
 
+* Iterating through a dictionary
+
+```python
+for snack in fruit:
+    print(fruit[snack])
+```
