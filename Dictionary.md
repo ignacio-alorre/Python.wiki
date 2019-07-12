@@ -73,7 +73,7 @@ ordered_key = sorted(list(fruit.keys()))
 for f in ordered_keys:
     print(f + " - " + fruit[f])
 ```
-* It is possible to access keys and values from a dictionary. With
+* It is possible to access keys and values from a dictionary
 
 ```python
 fruit.keys()
@@ -92,7 +92,83 @@ for key in fruit:
 print(fruit.items())
 # Output would be:
 # dict_items([('orange', 'a sweet citrus'), ('apple', 'good for making cider'), ('lemon', 'an acid citrus'), ('grape', 'a small sweet fruit')])
+
+# To obtain a regular tuple we need:
+f_tuple = tuple(fruit.items())
+print(f_tuple)
+# Output would be:
+# (('orange', 'a sweet citrus'), ('apple', 'good for making cider'), ('lemon', 'an acid citrus'), ('grape', 'a small sweet fruit'))
+
+# We can operate as it was a regular tuple
+for snack in f_tuple:
+    item, description = snack
+    print(item + " is " + description)
+
+# orange is a sweet citrus
+# apple is good for making cider
+# lemon is an acid citrus
+# grape is a small sweet fruit
 ```
+* It is possible to convert back from tuple to dictionary
+
+```python
+print(dict(f_tuple))
+# {'orange': 'a sweet citrus', 'apple': 'good for making cider', 'lemon': 'an acid citrus', 'grape': 'a small sweet fruit'}
+```
+
+**Lists: Decide later what to do with this**
+
+* Concatenating values of a List into a string
+
+```python
+myList = ["a", "b", "c", "d"]
+newString = ", ".join(myList)
+print(newString)
+
+# a, b, c, d
+```
+**Better move this somewhere else, not in wiki**
+```python
+# Dictionary with the locations
+locations = {
+0: "Start",
+1: "Road",
+2: "Hill",
+3: "Building",
+4: "Valley",
+5: "Forest"}
+
+# List of valid directions for each location, check map
+exits = [
+{"Q": 0},
+{"W": 2, "E": 3, "N": 5, "S": 4, "Q": 0},
+{"N": 5, "Q": 0},
+{"W": 1, "Q": 0},
+{"N": 1, "W": 2, "Q": 0},
+{"W": 2, "S": 1, "Q": 0}]
+
+
+# Script to navigate inside the map. 
+
+loc = 1
+while TRUE
+    availableExits = ", ".join(exists[loc].keys())
+
+    print(locations[loc])
+
+    if loc == 0:
+        break
+
+    direction = input("Available exits are "+ availableExits + " ").upper()
+    print()
+    if direction in exist[loc]:
+        loc = exist[loc][direction]
+    else:
+        print("You can not go in that direction")
+```
+
+
+
 
 
 
