@@ -56,9 +56,45 @@ key_dic = "onion"
 fruit.get(key_dic , "We don't have " + key_dic)
 ```
 
-* Iterating through a dictionary
+* Iterating through a dictionary. The other of the output will be random and not persistent
 
 ```python
 for snack in fruit:
     print(fruit[snack])
 ```
+
+* In case we need the dictionary to follow a persistent order, we need to convert the dictionary into a list
+
+```python
+#ordered_key = list(fruit.keys())
+#ordered_key.sort()
+ordered_key = sorted(list(fruit.keys()))
+# Iterating the list
+for f in ordered_keys:
+    print(f + " - " + fruit[f])
+```
+* It is possible to access keys and values from a dictionary. With
+
+```python
+fruit.keys()
+fruit.values()
+
+# Following lines would produce the same output
+for val in fruit.values():
+    print(val)
+
+for key in fruit:
+    print(fruit[key])
+```
+* We can convert a dictionary into a collection of tuples
+
+```python
+print(fruit.items())
+# Output would be:
+# dict_items([('orange', 'a sweet citrus'), ('apple', 'good for making cider'), ('lemon', 'an acid citrus'), ('grape', 'a small sweet fruit')])
+```
+
+
+
+
+
