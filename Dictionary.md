@@ -127,7 +127,7 @@ print(newString)
 
 # a, b, c, d
 ```
-**Better move this somewhere else, not in wiki**
+**Better move this somewhere else, not in wiki** In Code create a section named challenge
 ```python
 # Dictionary with the locations
 locations = {
