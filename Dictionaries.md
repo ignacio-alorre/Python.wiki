@@ -167,6 +167,18 @@ while TRUE
         print("You can not go in that direction")
 ```
 
+* Concatenating Dictionaries with ```update```
+
+```python
+veg = {"cabbage": "every child's favourite",
+       "sprouts": "lovely",
+       "spinach": "can I have some more fruit?"}
+
+veg.update(fruit)
+
+print(veg)
+#{'cabbage': "every child's favourite", 'sprouts': 'lovely', 'spinach': 'can I have some more fruit?', 'orange': 'a sweet citrus', 'apple': 'good for making cider', 'lemon': 'an acid citrus', 'grape': 'a small sweet fruit'}
+```
 
 
 
