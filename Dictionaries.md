@@ -167,7 +167,7 @@ while TRUE
         print("You can not go in that direction")
 ```
 
-* Concatenating Dictionaries with ```update```
+* Concatenating/Combining Dictionaries with ```update```. The method update returns None, since the dictionary on the left of the operation is updated with the values of the right dictionary
 
 ```python
 veg = {"cabbage": "every child's favourite",
@@ -180,9 +180,8 @@ print(veg)
 #{'cabbage': "every child's favourite", 'sprouts': 'lovely', 'spinach': 'can I have some more fruit?', 'orange': 'a sweet citrus', 'apple': 'good for making cider', 'lemon': 'an acid citrus', 'grape': 'a small sweet fruit'}
 ```
 
+* Cloning a Dictionary. Then you can update the new clone without updating the original
 
-
-
-
-
-
+```python
+fruit_clone = fruit.copy()
+```
