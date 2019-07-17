@@ -81,6 +81,13 @@ print("Hello" * 3) # Hello Hello Hello
 print("day" in "Today") # True
 ```
 
+* Counting number of occurrences of a symbol in a String
+
+```python
+ipAddress = "192.168.0.1"
+print("Number of dots is: "+ipAddress.count("."))
+```
+
 ## String Formatting
 
 ```python
