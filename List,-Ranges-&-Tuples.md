@@ -2,13 +2,6 @@
 
 Mutable collection of objects. It is intended to have elements of the same type
 
-* Counting number of occurrences of a symbol in a String **Move this somewhere else**
-
-```python
-ipAddress = "192.168.0.1"
-print("Number of dots is: "+ipAddress.count("."))
-```
-
 * Adding a new item to the list
 
 ```python
