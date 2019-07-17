@@ -15,7 +15,7 @@ if 18 < age < 27:
      print("You are probably in the university")
 ```
 
-## ElIf
+## Elif
 
 ``` python
 temp = int(input("Introduce temperature"))
