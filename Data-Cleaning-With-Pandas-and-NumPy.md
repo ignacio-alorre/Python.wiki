@@ -1,10 +1,11 @@
-## Dropping Columns in a DataFrame
+## 1- Dropping Columns in a DataFrame
 
 In the case that some categories of data in a dataset are not useful for you case, you may be interested in dropping them out.
 
 For example you have a dataset with students information (name, grade, standard, parent´s name and address) but you want to focus on analyzing student grades. So the address or the parent´s names categories are not important to you. Retaining these unneeded categories will take up unnecessary space and potentially also drop down runtime.
 
-**Pandas Approach**
+### **Pandas**
+### Pandas
 
 Pandas offer ```drop()``` function. We are going to use just some of the parameter:
 
