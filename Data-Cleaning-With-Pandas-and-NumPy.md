@@ -47,7 +47,7 @@ df.loc['SP']
 
 To access records by position we could use instead ```iloc[]```, which does position-based indexing.
 
-## Tidying up Fields in the Data
+## 3- Tidying up Fields in the Data
 
 We will focus on cleaning specific columns and get them to a uniform format to get a better understanding of the dataset and enforce consistency.
 
@@ -58,7 +58,7 @@ extr = df['Date of Publication'].str.extract(r'^(\d{4})', expand=False)
 df['Date of Publication'] = pd.to_numeric(extr)
 ```
 
-## Combining str Methods with NumPy to Clean Columns
+## 4- Combining str Methods with NumPy to Clean Columns
 
 Above, you may have noticed the use of ```df['Date of Publication'].str```. This attribute is a way to access speedy string operations in Pandas that largely mimic operations on native Python strings or compiled regular expressions, such as ```.split()```, ```.replace()```, and ```.capitalize()```.
 
@@ -78,8 +78,24 @@ np.where(condition1, x1,
             np.where(condition3, x3, ...)))
 ```
 
+**Example 1:** Single Condition Operation
 
+```python
+# Defining filters
+filter = data["Team"]=="Sporting"
+# Filtering data
+data.where(filter, inplace = true)
+```
 
+**Example 2:** Multi-condition Operations
+
+```python
+# Defining filters
+filter1 = data["Team"]=="Sporting"
+filter2 = data["Player Age"]>24
+# Filtering data
+data.where(filter1 & filter2, inplace = true)
+```
 
 **Sources**
 
