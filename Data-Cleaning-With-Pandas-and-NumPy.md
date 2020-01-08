@@ -22,7 +22,7 @@ df.drop(cols_to_drop, inplace=True, axis=1)
 df.drop(columns=cols_to_drop, inplace=True)
 ```
 
-[drop() doc](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.drop.html):
+[drop()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.drop.html):
 
 ## 2- Changing the index of a DataFrame
 
