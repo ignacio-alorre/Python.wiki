@@ -935,7 +935,245 @@ def sayhello(self):
 MyClass.sayhello=sayhello
 ```
 
+Another example:
+
+```python
+class A:
+   def func(self):
+       print("Hi")
+   def monkey(self):
+       print "Hi, monkey"
+m.A.func = monkey
+a = m.A()
+a.func()
+```
+
 ## Expert Interview Questions
+
+### What kinds of classifiers did you use for your projects?
+
+Some possible answers:
+
+An MLPClassifier is a Multi-Layer Perceptron Classifier. It optimizes the log-loss function using the LBFGS or stochastic gradient descent. It is a feedforward ANN model. This is different to the SVM or Naive Bayes algorithms in that it has an internal neural network for classification. Along with the librosa and soundfile libraries, I used the MLPClassifier from the sklearn library to perform speech emotion recognition with Python.
+
+I used a softmax classifier to detect the presence of the IDC (Invasive Ductal Carcinoma) breast cancer. This classifier gets the probabilities for each class label. This is very commonly used as is SVM. The softmax classifier is a generalization of the binary logistic regression to multiple classes.
+
+The XGBClassifier is the XGBoost model for classification. I used it to classify between healthy patients and those with Parkinson’s Disease- it uses eXtreme Gradient Boosting and falls under the category of Ensemble Learning in ML. Training and predicting using many models, it produces one superior output.
+
+To detect fake news with Python, I used the PassiveAggressiveClassifier. Such online learning algorithms that stays passive for a correct classification outcome, but turns aggressive if there is a miscalculation. This lets it update and adjust. Such an algorithm does not converge.
+
+### What ratio did you choose to divide your dataset into training and testing sets?
+
+A classifier needs us to divide a dataset into training and testing sets. The ratio is very important because it can affect the accuracy of the model. If we have few training data, the parameter estimates will have greater variance. And if we have a few test data, the performance statistic will have greater variance. Depending on the purpose and the size of the dataset, we usually split the dataset into 60% to 80% for training, and 40% to 20% for testing.
+
+For most of the projects, I used a ratio of 80:20. However, for the project on breast cancer classification, I used 10% of that 80% of the training set for validation. A model’s performance can depend on the values of its parameters. I used the training set to train the model and the validation set to evaluate the performance of the model for different combinations of hyperparameter values so I could figure out which one was best.
+
+### How was your experience with the XGBClassifier?
+
+Example answer
+
+My favorite thing about XGBoost is that it is scalable.  I used it for the project on detecting Parkinson’s Disease. It is also easy and efficient, and delivers high performance and accuracy compared to some other algorithms. In the multiple projects that I’ve tried it for, I found it delivered some of the best results. It is fast and has a Python API that makes its installation easier. It lets me access sparse datasets and is versatile. One thing I didn’t like about it is its documentation. It wasn’t very clear with its APIs and examples.
+
+### What challenges did you face in your best Python projects?
+
+Which algorithm to use was a challenge to figure out. Since the algorithm you use can affect your model’s accuracy, it is always a task to decide what algorithms and concepts to use together. Also, managing the changes to the code was tough, and that taught me the importance of version control. It was also important to make my code readable and easily modifiable.
+
+### What do you mean by *args and **kwargs?
+
+In cases when we don't know how many arguments will be passed to a function, like when we want to pass a list or a tuple of values, we use ```*args```
+
+```python
+def mFunc(*args):
+    for i in args:
+        print(i)
+
+mFunc(3,2,1,4,7)
+```
+
+**kwargs takes keyword arguments when we don't know how many there will be
+
+```ptyhon
+def func(**kwargs):
+    for i in kwargs:
+        print(i, kwargs[i])
+
+func(a=1,b=2,c=7)
+
+# returns
+# a 1
+# b 2
+# c 7
+```
+
+### What is the iterator protocol?
+
+The iterator protocol for Python declares that we must make use of two functions to build an iterator: 
+
+* ```iter()``` - To create an iterator
+* ```next()``` - To iterate to the next element
+
+```python
+a=iter([2,4,6,8,10])
+next(a)
+# returns 2
+next(a)
+# returns 4
+```
+
+### What is tuple unpacking?
+
+Suppose we have a tuple nums=(1,2,3). We can unpack its value into the variables a,b,c:
+
+```python
+nums=(1,2,3)
+a,b,c=nums
+a
+```
+
+### Code - What will the following code output?
+
+```python
+a=1
+a,b=a+1,a+1
+a,b
+# returns (2,2)
+```
+
+The output is (2,2). This code increments the value if a by 1 and assigns it to both a and b. This is because this is a simultaneous declaration. For this reason the following code gives us the same:
+
+```python
+a=1
+b,a=a+1,a+1
+a,b
+# returns (2,2)
+```
+
+### What is a frozen set in Python?
+
+Sets are mutable. A frozen set is immutable. This means we cannot change its values.
+
+```python
+myset=frozenset([1,3,2,2])
+myset
+# returns frozenset({1,2,3})
+```
+
+### When you exit Python, is all memory deallocated?
+
+Existing Python deallocates everything except:
+
+* modules with circular references
+* Objects referenced from global namespaces
+* Parts of memory reserved by the C library
+
+### Explain garbage collection with Python
+
+The following points are worth nothing for the garbage collector with CPython
+
+* Python maintains a count of how many references there are to each object in memory
+* When a reference count drops to zero, it means the object is dead and Python can free the memory it allocated to that object
+* The garbage collector looks for reference cycles and cleans them up
+* Python uses heuristics to speed up garbage collection
+* Recently created objects might as well be dead
+* The garbage collector assigns generations to each object as it is created
+* It deals with the younger generations first.
+
+### How will you use Python to read a random line from a file?
+
+```python
+import random
+lines=open('tabs.txt').read().splitlines()
+random.choice(lines)
+```
+
+### Differentiate between split(), sub(), and subn() methods of the remodule.
+
+The remodule is what we have for processing regular expressions with Python
+
+* ```split()```- This makes use of a regex pattern to split a string into a list
+* ```sub()```- This looks for all substrings where the regex pattern matches, and replaces them with a different string
+* ```subn()```- Like ```sub()```, this returns the new string and the number of replacements made
+
+### How would you display a file’s contents in reversed order?
+
+One option would be to read the content into a list, and then call reversed() on it:
+
+```python
+for line in reversed(list(open('Today.txt'))):
+    print(line.rstrip())
+```
+
+Note: Without the rstrip(), we would get blank lines between the output.
+
+### How would you generate a random number in Python?
+
+For a number from 0 to 1
+
+```python
+from random import random
+random()
+```
+
+We can also use the function randint(). It takes two arguments to indicate a range from which to return a random integer.
+
+```python
+from random import randint
+randint(2,7)
+# returns 6
+```
+
+### Can you explain the filter(). map() and reduce() function?
+
+* ```filter()```- This function lets us keep the values that satisfy some conditional logic. Let's take and example:
+
+```python
+set(filter(lambda x:x>4, range(7)))
+# returns {5,6}
+```
+
+This code filters in the elements from 0 to 6 that are greater than the number 4
+
+* ```map()```- This function applies a function to each element in the iterable
+
+```python
+set(map(lambda x:x**3, range(7)))
+#returns {0,1,64,8,216,27,125}
+```
+
+This code calculates the cube for each element in the range 0 to 6 and stores them in a set
+
+* ```reduce()```- This function reduces a sequence pair-wise, repeatedly until we arrive at a single value
+
+```python
+reduce(lambda x,y:y-x, [1,2,3,4,5])
+# returns 3
+```
+
+### What is Tkinter?
+
+Tkinter is a famous Python library with which you can craft a GUI. It provides support for different GUI tools and widgets like buttons, labels, text boxes, radio buttons, and more. These tools and widgets have attributes like dimensions, colors, fonts, colors, and more.
+
+You can also import the tkinter module.
+
+```python
+import tkinter
+top=tkinter.Tk()
+```
+
+### How is NumPy different from SciPy?
+
+Some differences:
+
+* SciPy encompasses most new features
+* NumPy does hold some linear algebra functions
+* SciPy holds more fully-featured versions of the linear algebra modules and other numerical algorithms
+* NumPy has compatibility as one of its essential goals; it attempts to retain all features supported by any of its predecessors
+* NumPy holds the array data type and some basic operations: indexing, sorting, reshaping, and more
+
+### What is the MRO in Python?
+
+MRO stands for Method Resolution Order. Talking of multiple inheritances, whenever we search for an attribute in a class, Python first searches in the current class. If found, its search is satiated. If not, it moves to the parent class. It follows an approach that is left-to-right and depth-first. It goes Child, Mother, Father, Object.
+
 
 **Sources**
 
