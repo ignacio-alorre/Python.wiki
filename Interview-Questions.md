@@ -460,6 +460,13 @@ list
 
 While ```del``` lets us delete an element at a certain index, ```remove()``` lets us remove an element by its value
 
+### How do you open a file for writing?
+
+```python
+file=open('tabs.txt','w')
+file.close()
+```
+
 ### Explain the output of the following piece of code
 
 ```python
@@ -471,3 +478,466 @@ tuple
 ```
 
 The reason is we are duplicating the original tuple
+
+### Differentiate between the append() and extend() methods of a list
+
+The methods ```append()``` and ```extend()``` work on lists. While append() adds an element to the end of the list, extend adds another list to the end of a list
+
+```python
+list1,list2=[1,2,3],[5,6,7,8]
+
+list1.append(4)
+# returns [1,2,3,4]
+
+list1.extend(list2)
+# returns [1,2,3,4,5,6,7,8]
+``` 
+
+### What are the different file-processing modes with Python?
+
+We have the following modes
+
+* read-only: 'r'
+* write-only: 'w'
+* read-write: 'rw'
+* append: 'a'
+
+We can open a text file with the option 't'. So to open a text file to read it, we can use the mode 'rt'. Similarly, for binary files, we use 'b'
+
+### What does the map() function do?
+
+```map()``` executes the function we pass to it as the first argument; it does so on all elements of the iterable in the second argument. For example:
+
+```python
+for i in map(lambda i:i**3, (2,3,7)):
+    print(i)
+
+# Returns
+# 8
+# 27
+# 343
+```
+
+### Explain try, raise and finally [TODO]
+
+### What happens if we do not handle an error in the except block?
+
+If we don't do this, the program terminates. Then, it sends an execution trace to sys.stderr
+
+### Is there a way to remove the last object from a list?
+
+```python
+list=[1,2,3,4,5]
+list.pop(-1)
+# returns 5
+list
+# returns [1,2,3,4]
+```
+
+### How will you convert an integer to a Unicode character?
+
+```python
+char(67)
+# returns 'C'
+```
+
+### Explain the problem with the following piece of code
+
+The request fir n raises a NameError. This is since ```n``` is a variable local to ```func``` and we cannot access it elsewhere. 
+
+It is also true that Python only evaluates default parameters values once; every invocation shares the default value. If one invocation modifies it that is what another gets. This means you should only ever use primitives, strings and tuples as default parameters, not mutable objects.
+
+### What do you see below?
+
+```python
+s=a+'['+b+':'+c+']'
+```
+
+This is a string concatenation. If a, b and c are strings themselves, then it works fine and concatenates the strings around the strings '[', ':' and ']' as mentioned. If even one of these isn't a string, this raises a TypeError.
+
+### Some disadvantages of using recursion?
+
+* It needs more function calls
+* Each function call stores a state variable to the program stack- consumes memory, can cause memory overflow
+* Calling a function consumes time
+
+### Some advantages of using recursion?
+
+* Need to put in less efforts
+* Smaller code than that by loops
+* Easier-to-understand code
+
+### What does the following code give us?
+
+```python
+b=(1)
+# Not a tuple. This gives us a plain integer
+type(b)
+# returns <class 'int'>
+```
+
+To let if be a tuple, we can declare so explicitly with a comma after 1:
+
+```python
+b=(1,)
+type(b)
+# returns <class 'tuple'>
+```
+
+### What are identifier names with a leading underscore disparaged?
+
+It is a convention to use leading underscores to declare a variable private. This is why we mustn't do that to variables we do not want to make private
+
+### Can you remove the whitespaces from the string "aaa bbb ccc ddd eee"
+
+```python
+s='aaa bbb ccc ddd eee'
+# Options
+s1=''.join(s.split())
+s1 = s.replace(' ','')
+s1
+# returns aaabbbcccdddeee
+```
+
+### How do you get the current working directory using Python?
+
+```python
+import os
+os.getcwd()
+```
+
+### How would you randomize the contents of a list in-place?
+
+```python
+from random import shuffle
+shuffle(mylist)
+mylist
+```
+
+### How do you remove the leading whitespace in a string?
+
+```python
+s=' Nacho '
+s.lstrip()
+# returns 'Nacho '
+s.rstrip()
+# returns ' Nacho'
+```
+
+### Code- Given the following code to remove numbers smaller than 5 from the list nums, the code is not behaving as expected
+
+```python
+nums=[1,2,5,10,3,100,9,24]
+for i in nums:
+   if i<5:
+       nums.remove(i)
+nums
+# returns [2, 5, 10, 100, 9, 24]
+```
+
+This code checks for each element in nums- is it smaller than 5. If it is, it removes that element. In the first iteration, 1 indeed is smaller than 5. So it removes that from this list. But **this disturbs the indices**. Hence, it checks the element 5, but not the element 2. For this situation, we have three workarounds:
+
+**Create an empty array and append to that**
+
+```python
+nums=[1,2,5,10,3,100,9,24]
+newnums=[]
+for i in nums:
+    if i>=5:
+        newnums.append(i)
+newnums
+```
+
+**Using a list comprehension**
+
+```python
+nums=[1,2,5,10,3,100,9,24]
+newnums=[i for i in nums if i>=5]
+newnums
+```
+
+**Using the filter() function**
+
+```python
+nums=[1,2,5,10,3,100,9,24]
+newnums=list(filter(lambda x:x>=5, nums))
+newnums
+```
+
+### What is the enumerate() function in Python?
+
+```enumerate()``` iterates through a sequence and extracts the index position and its corresponding value too. For example:
+
+```python
+for i,v in enumerate(['Python','C++','Scala']):
+    print(i,v)
+
+# 0 Python
+# 1 C++
+# 2 Scala
+```
+
+### Where will you use *while* rather than *for*?
+
+* When you don't know how many iterations you will need in the loop
+* For simple repetitive looping
+* When we don't need to iterate through a list of items
+
+### Code- Take a look at this piece of code:
+
+```python
+A0= dict(zip(('a','b','c','d','e'),(1,2,3,4,5)))
+A1= range(10)
+A2= sorted([i for i in A1 if i in A0])
+A3= sorted([A0[s] for s in A0])
+A4= [i for i in A1 if i in A3]
+A5= {i:i*i for i in A1}
+A6= [[i,i*i] for i in A1]
+A0,A1,A2,A3,A4,A5,A6
+```
+
+What are the values of the variables A0 to A6?
+
+```python
+A0= {‘a’: 1, ‘b’: 2, ‘c’: 3, ‘d’: 4, ‘e’: 5}
+A1= range(0, 10)
+A2= []
+A3= [1, 2, 3, 4, 5]
+A4= [1, 2, 3, 4, 5]
+A5= {0: 0, 1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81}
+A6= [[0, 0], [1, 1], [2, 4], [3, 9], [4, 16], [5, 25], [6, 36], [7, 49], [8, 64], [9, 81]]
+```
+
+Explanations:
+
+* A0 zips ‘a’ with 1, ‘b’ with 2, and so on. This results in tuples, which the call to dict() then turns into a dictionary by using these as keys and values.
+* A1 gives us a range object with start=0 and stop=10.
+* A2 checks each item in A1- does it exist in A0 as well? If it does, it adds it to a list. Finally, it sorts this list. Since no items exist in both A0 and A1, this gives us an empty list.
+* A3 takes each key in A0 and returns its value. This gives us the list [1,2,3,4,5].
+* A4 checks each item in A1- does it exist in A3 too? If it does, it adds it to a list and returns this list.
+* A5 takes each item in A1, squares it, and returns a dictionary with the items in A1 as keys and their squares as the corresponding values.
+* A6 takes each item in A1, then returns sublists containing those items and their squares- one at a time.
+
+### Does Python have a switch-case statement?
+
+No, but it can be simulated with a ```dictionary``` + ```d.get(idx,"default answer")```
+
+### Differentiate between deep and shallow copy
+
+A ```deep copy``` copies an object into another. This means that if you make a change to a copy of an object, it won't affect the original object. In Python, we use the function ```deepcopy()``` for this, and we import the module copy. We use it like:
+
+```python
+import copy
+b=copy.deepcopy(a)
+```
+
+A shallow copy, however, copies one object's reference to another. So, if we make a change in the copy, it will affect the original object. 
+
+```python
+b=copy.copy(a)
+```
+
+### Is a NumPy array better than a list?
+
+Numpy arrays have 3 benefits over lists:
+
+* They are faster
+* They require less memory
+* They are more convenient to work with
+
+### How do you debug a program in Python?
+
+To debug a Python program, we use the pdb module. If we start a program using pdb, it will let us step through the code.
+
+[In details...](https://data-flair.training/blogs/python-debugger/)
+
+### Can I dynamically load a module in Python?
+
+Dynamic loading is where we do not load a module till we need it. This is slow, but lets us utilize the memory more efficiently.
+
+```python
+import importlib
+module = importlib.import_module('my_package.my_module')
+```
+
+### Which methods/functions do we use to determine the type of instance and inheritance?
+
+**type()**
+
+This tells us the type of object we're working with
+
+```python
+type(3)
+#returns <class 'int'>
+```
+
+**isinstance()**
+
+This takes in two arguments- a value and a type. If the value is of the kind of the specified type, it returns True. Else, it returns False.
+
+```python
+isinstance(3,int)
+# returns True
+```
+
+**issubclass()**
+
+This takes two classes as arguments. If the first one inherits from the second, it returns True. Else, it returns False.
+
+```python
+class A: pass
+class B(A): pass
+issubclass(B,A)
+# returns True
+issubclass(A,B)
+# returns False
+```
+
+### Are methods and constructors the same thing?
+
+No, there are subtle but considerable differences-
+
+* We must name a constructor in the name of the class; a method name can be anything.
+
+* Whenever we create an object, it executes a constructor; whenever we call a method, it executes a method.
+
+* For one object, a constructor executes only once; a method can execute any number of times for one object.
+
+* We use constructors to define and initialize non-static variables; we use methods to represent business logic to perform operations.
+
+### What is a Python module?
+
+A module is a script in Python that defines import statements, functions, classes, and variables. It also holds runnable Python code. ZIP files and DLL files can be modules too. The module holds its name as a string that is in a global variable
+
+### Explain inheritance in Python.
+
+When one class inherits from another, it is said to be the child/derived/sub class inheriting from the parent/base/super class. It inherits/gains all members (attributes and methods).
+
+Inheritance lets us reuse our code, and also makes it easier to create and maintain applications. Python supports the following kinds of inheritance:
+
+* Single Inheritance- A class inherits from a single base class.
+* Multiple Inheritance- A class inherits from multiple base classes.
+* Multilevel Inheritance- A class inherits from a base class, which, in turn, inherits from another base class.
+* Hierarchical Inheritance- Multiple classes inherit from a single base class.
+* Hybrid Inheritance- Hybrid inheritance is a combination of two or more types of inheritance.
+
+### How will you print the contents of a file?
+
+```python
+try:
+    with open('tabs.txt','r') as f:
+        print(f.read())
+except IOError:
+      print("File not found")
+```
+
+### Explain lambda expressions. When would you use one?
+
+When we want a function with a single expression, we can define it anonymously. A lambda expression may take input and returns a value. To define the above function as a lambda expression, we type the following code in the interpreter:
+
+```python
+# lambda function to return max value
+(lambda a,b:a if a>b else b)(3,3.5)
+# returns 3.5
+```
+
+It is also possible to call a lambda without passing inputs
+
+```python
+(lambda : print("Hi"))()
+```
+
+### What is a generator? [TODO... not very clear the answer for me]
+
+Python ```generator``` produces a sequence of values to iterate on.
+
+We define a function that ```yields``` values one by one, and then use a for loop to iterate on it
+
+```python
+def squares(n):
+    i=1
+    while(i<=n):
+        yield i**2
+        i+=1
+
+for i in squares(7):
+    print(i)
+```
+
+### What is an iterator? [TODO... not very clear the answer]
+
+An iterator returns one object at a time to iterate on. To create an iterator we use the ```iter()``` function
+
+```python
+odds=iter([1,3,5,7,9])
+next(odds)
+# returns 1
+next(odds)
+#returns 3
+#...
+```
+
+In case you trigger more ```next()``` than elements has the collection being iterated we get:
+
+```
+Traceback (most recent call last):
+File “<pyshell#295>”, line 1, in <module>
+next(odds)
+StopIteration
+```
+
+### What are the differences between generators and iterators?
+
+* For a generator, we create a function. For an iterator, we use in-built functions iter() and next().
+
+*For a generator, we use the keyword ‘yield’ to yield/return an object at a time.
+
+* A generator may have as many ‘yield’ statements as you want.
+
+* A generator will save the states of the local variables every time ‘yield’ will pause the loop. An iterator does not use local variables; it only needs an iterable to iterate on.
+
+* Using a class, you can implement your own iterator, but not a generator.
+
+* Generators are fast, compact, and simpler. Iterators are more memory-efficient.
+
+### What is a decorator?
+
+A decorator is a function that adds functionality to another function without modifying it. It wraps another function to add functionality to it. For example:
+
+```python
+def decor(func):
+    def wrap():
+         print("#########################")
+         func()
+
+# returns wrap
+
+@decor
+def sayhi():
+    print("Hi")
+
+sayhi()
+# returns
+# #########################
+# Hi
+```
+
+Decorators are an example of metaprogramming, where one part of the code tries to change another
+
+### What is Monkey Patching?
+
+Monkey patching refers to modifying a class or module at runtime (dynamic modification). It extends Python code at runtime.
+
+```python
+from pkg.module import MyClass
+def sayhello(self):
+       print("Hello")
+MyClass.sayhello=sayhello
+```
+
+## Expert Interview Questions
+
+**Sources**
+
+* https://data-flair.training/blogs/python-interview-questions/
+* https://data-flair.training/blogs/python-programming-interview-questions/
