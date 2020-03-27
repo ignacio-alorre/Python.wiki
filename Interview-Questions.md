@@ -445,7 +445,7 @@ reduce(lambda x,y:x-y,[1,2,3,4,5])
 
 ### Is del the same as remove()? What are they?
 
-```del()``` and ```remove()``` are methods on lists() to eliminate elements
+```del``` and ```remove()``` are methods on lists() to eliminate elements
 
 ```python
 list=[3,4,5,6,7]
@@ -458,7 +458,7 @@ list
 # returns [3, 4, 7]
 ```
 
-While ```del()``` lets us delete an element at a certain index, ```remove()``` lets us remove an element by its value
+While ```del``` lets us delete an element at a certain index, ```remove()``` lets us remove an element by its value
 
 ### Explain the output of the following piece of code
 
